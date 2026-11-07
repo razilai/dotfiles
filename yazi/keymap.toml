@@ -1,0 +1,36 @@
+[[mgr.prepend_keymap]]
+on   = [ "g", "n"]
+run  = "cd ~/Documents/"
+desc = "Go to active documents"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "v"]
+run  = "cd ~/Documents/vault/"
+desc = "Go to active courses"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "2"]
+run  = "cd ~/Documents/vault/01-nlp/02-project/"
+desc = "Go to nlp"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "r"]
+run  = "cd ~/Documents/vault/03-data-analysis/01-project/proj-2/"
+desc = "Go to da project"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "p" ]
+run  = "cd ~/Projects/"
+desc = "Go to Projects"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "d" ]
+run  = "cd ~/Downloads/"
+desc = "Go to Downloads"
+
+[[mgr.prepend_keymap]]
+on   = [ "f" ]
+run  = "plugin jump-to-char"
+desc = "Jump to char"
+
+

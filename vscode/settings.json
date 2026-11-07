@@ -1,0 +1,29 @@
+{ "workbench.colorTheme": "Tokyo Night",
+"update.mode": "none",
+"jupyter.enableExtendedPythonKernelCompletions": true,
+
+"python.analysis.extraPaths": [
+    "/home/ely/.conda/envs/spark_env/lib/python3.10/site-packages/pyspark"
+],
+"python.analysis.useLibraryCodeForTypes": true,
+"python.analysis.typeCheckingMode": "basic",
+"terminal.integrated.inheritEnv": false,
+"python.analysis.cacheLSPData": true,
+"security.workspace.trust.untrustedFiles": "open",
+"github.copilot.nextEditSuggestions.enabled": true,
+"workbench.secondarySideBar.defaultVisibility": "hidden",
+"chat.viewSessions.enabled": false,
+"chat.viewWelcome.enabled": false,
+"chat.viewTitle.enabled": false,
+"editor.hover.delay": 200,
+"github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false
+},
+"claudeCode.preferredLocation": "panel",
+"markdown.marp.themes": [
+    "\\\\home\\\\ely\\\\Documents/vault/01-wiki/00-courses/00-active/causality-and-machine-learning/01-seminar/paper-markdown/beam.css"
+]
+}
