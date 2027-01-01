@@ -1,13 +1,17 @@
--- Static replacement for Omarchy's theme.lua symlink (current Omarchy theme: tokyo-night).
 return {
   {
-    "folke/tokyonight.nvim",
+    "bluz71/vim-moonfly-colors",
+    name = "moonfly",
+    lazy = false,
     priority = 1000,
-  },
-  {
-    "LazyVim/LazyVim",
-    opts = {
-      colorscheme = "tokyonight-night",
-    },
+    init = function()
+      vim.g.moonflyNormalFloat = true
+      vim.g.moonflyTerminalColors = true
+      vim.g.moonflyTransparent = true
+      vim.g.moonflyVirtualTextColor = true
+    end,
+    config = function()
+      vim.cmd.colorscheme("moonfly")
+    end,
   },
 }

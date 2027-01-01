@@ -1,62 +1,30 @@
 return {
   {
-    "saghen/blink.cmp",
-    dependencies = {
-      "rafamadriz/friendly-snippets",
+    "mason-org/mason.nvim",
+    cmd = {
+      "Mason",
+      "MasonInstall",
+      "MasonUpdate",
+      "MasonUninstall",
+      "MasonLog",
     },
-    opts = {
-      appearance = {
-        use_nvim_cmp_as_default = false,
-        nerd_font_variant = "mono",
-      },
-      completion = {
-        accept = {
-          auto_brackets = {
-            enabled = true,
-          },
-        },
-        menu = {
-          draw = {
-            treesitter = { "lsp" },
-          },
-        },
-        documentation = {
-          auto_show = true,
-          auto_show_delay_ms = 200,
-        },
-      },
+    opts = {},
+    config = function(_, opts)
+      require("mason").setup(opts)
 
-      signature = { enabled = true },
-
-      sources = {
-        compat = {},
-      },
-      cmdline = {
-        enabled = false,
-      },
-
-      keymap = {
-        preset = "super-tab",
-        ["<C-y>"] = { "select_and_accept" },
-      },
-    },
-  },
-  {
-    "neovim/nvim-lspconfig",
-    opts = function(_, opts)
-      -- pyright is configured by the lang.python extra
-      opts.diagnostics = {
-        underline = true, -- underline problem text
-        update_in_insert = false, -- show diagnostics while typing
-        severity_sort = true, -- sort by severity in quickfix
-        virtual_text = false,
-        float = {
-          border = "rounded", -- floating window border
-          source = "always", -- always show source in float
-          header = "", -- no header text
-          prefix = "", -- no prefix
-        },
-      }
+      -- Automatically enable matching native lsp/<server>.lua right after :MasonInstall
+      local ok, mr = pcall(require, "mason-registry")
+      if ok then
+        local map = require("config.lsp").mason_to_server
+        mr:on("package:install:success", function(pkg)
+          local server = map[pkg.name]
+          if server then
+            vim.schedule(function()
+              vim.lsp.enable(server)
+            end)
+          end
+        end)
+      end
     end,
   },
 }

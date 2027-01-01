@@ -1,5 +1,10 @@
--- Indent width for markdown (overrides global default in lua/config/options.lua)
-vim.bo.expandtab = true
-vim.bo.shiftwidth = 2
-vim.bo.softtabstop = 2
-vim.bo.tabstop = 2
+vim.opt_local.expandtab = true
+vim.opt_local.tabstop = 2
+vim.opt_local.shiftwidth = 2
+vim.opt_local.softtabstop = 2
+vim.opt_local.wrap = true
+vim.opt_local.linebreak = true
+vim.opt_local.spell = false
+
+-- Diagnostics off by default on Markdown buffers (toggle with <leader>ud)
+vim.diagnostic.enable(false, { bufnr = 0 })
